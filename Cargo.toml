@@ -16,6 +16,8 @@ ufmt = "0.2.0"
 nb = "1.1.0"
 embedded-hal = "1.0"
 avr-device = "0.8.1"
+ssd1306 = "0.10.0"
+embedded-graphics = "0.8.2"
 
 [dependencies.arduino-hal]
 git = "https://github.com/rahix/avr-hal"
@@ -26,11 +28,11 @@ features = ["arduino-uno"]
 [profile.dev]
 panic = "abort"
 lto = true
-opt-level = "s"
+opt-level = "z"
 
 [profile.release]
 panic = "abort"
 codegen-units = 1
 debug = true
 lto = true
-opt-level = "s"
+opt-level = "z"
