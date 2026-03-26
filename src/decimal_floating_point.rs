@@ -86,7 +86,7 @@ impl Add for DecimalFloatingPoint {
         }
 
         let mut remainder = 0;
-        for _ in smaller.exponent..larger.exponent - 1 {
+        for _ in smaller.exponent..larger.exponent {
             remainder = smaller.value % 10;
             smaller.value /= 10;
         }
