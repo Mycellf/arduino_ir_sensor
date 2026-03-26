@@ -1,8 +1,8 @@
 use core::ops::{Add, Div, Mul, Neg, Sub};
 
-use ufmt::{uDisplay, uwrite};
+use ufmt::{uDebug, uDisplay, uwrite};
 
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub struct DecimalFloatingPoint {
     pub sign: bool,
     pub value: u64,
@@ -49,7 +49,7 @@ impl Div for DecimalFloatingPoint {
             .checked_sub(DIGIT_OFFSET as i16)?;
 
         let mut remainder = 0;
-        while value % 10 == 0 || value > u64::MAX as u128 {
+        while value != 0 && value % 10 == 0 || value > u64::MAX as u128 {
             remainder = value % 10;
             value /= 10;
             exponent = exponent.checked_add(1)?;
@@ -62,7 +62,7 @@ impl Div for DecimalFloatingPoint {
         Some(Self {
             sign: self.sign ^ rhs.sign,
             value: value as u64,
-            exponent: self.exponent + rhs.exponent,
+            exponent,
         })
     }
 }
@@ -125,7 +125,7 @@ impl Add for DecimalFloatingPoint {
             lhs.value.abs_diff(rhs.value)
         };
 
-        while value % 10 == 0 && exponent < i16::MAX {
+        while value != 0 && value % 10 == 0 && exponent < i16::MAX {
             value /= 10;
             exponent += 1;
         }
@@ -171,5 +171,14 @@ impl uDisplay for DecimalFloatingPoint {
         }
 
         uwrite!(fmt, "{}*10^{}", self.value, self.exponent)
+    }
+}
+
+impl uDebug for DecimalFloatingPoint {
+    fn fmt<W>(&self, fmt: &mut ufmt::Formatter<'_, W>) -> Result<(), W::Error>
+    where
+        W: ufmt::uWrite + ?Sized,
+    {
+        uwrite!(fmt, "{}", self)
     }
 }
