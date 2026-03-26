@@ -2,6 +2,7 @@
 #![no_main]
 #![feature(abi_avr_interrupt)]
 
+pub mod decimal_floating_point;
 pub mod ir_remote;
 pub mod time;
 
