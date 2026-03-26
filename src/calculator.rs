@@ -46,17 +46,18 @@ impl Calculator {
                 if self.stored_command.is_none() {
                     self.value = None;
                 }
-                let Some(value) = self.input.value.checked_mul(10) else {
-                    break 'outer;
-                };
-                if self.decimal {
-                    if self.input.exponent <= i16::MIN {
-                        break 'outer;
-                    }
+                if let Some(value) = self.input.value.checked_mul(10) {
+                    if self.decimal {
+                        if self.input.exponent <= i16::MIN {
+                            break 'outer;
+                        }
 
-                    self.input.exponent -= 1;
+                        self.input.exponent -= 1;
+                    }
+                    self.input.value = value + digit as u64;
+                } else if digit == 0 && !self.decimal {
+                    self.input.exponent = self.input.exponent.saturating_add(1);
                 }
-                self.input.value = value + digit as u64;
             }
         }
     }
